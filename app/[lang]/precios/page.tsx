@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/footer/site-footer";
 import { SiteNavbar } from "@/components/navigation/site-navbar";
 import { PricingPageContent } from "@/components/pages/marketing-pages";
+import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getLocalizedRoute, getLocalizedRouteAlternates } from "@/lib/routes";
+import { getBreadcrumbJsonLd } from "@/lib/structured-data";
 import { getSiteUrl, siteConfig } from "@/lib/site-config";
 
 import { getDictionary } from "../dictionaries";
@@ -51,6 +53,13 @@ export default async function PricingPage({ params }: PageProps) {
   const labels = dictionary.pages.pricing;
   const pageUrl = `${getSiteUrl()}${getLocalizedRoute("es", "pricing")}`;
 
+  const breadcrumbs = getBreadcrumbs({
+    lang: "es",
+    homeLabel: dictionary.navigation.home,
+    currentLabel: dictionary.navbar.pricing,
+    route: "pricing",
+  });
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -80,6 +89,7 @@ export default async function PricingPage({ params }: PageProps) {
           },
         })),
       },
+      getBreadcrumbJsonLd(breadcrumbs),
     ],
   };
 
@@ -87,9 +97,14 @@ export default async function PricingPage({ params }: PageProps) {
     <>
       <SiteNavbar lang="es" labels={dictionary.navbar} />
       <main className="flex-1">
-        <PricingPageContent lang="es" labels={labels} jsonLd={jsonLd} />
+        <PricingPageContent
+          lang="es"
+          labels={labels}
+          jsonLd={jsonLd}
+          breadcrumbs={breadcrumbs}
+        />
       </main>
-      <SiteFooter labels={dictionary.footer} />
+      <SiteFooter lang={"es"} labels={dictionary.footer} />
     </>
   );
 }

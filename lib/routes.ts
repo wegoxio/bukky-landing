@@ -44,6 +44,10 @@ export function getLocalizedRoute(
   return segment ? `/${lang}/${segment}` : `/${lang}`;
 }
 
+export function isMarketingRoute(value: string): value is MarketingRoute {
+  return Object.prototype.hasOwnProperty.call(localizedSegments, value);
+}
+
 export function getHomeSectionRoute(lang: Locale, sectionId: string): string {
   return `/${lang}#${sectionId}`;
 }
@@ -76,3 +80,10 @@ export function getTranslatedMarketingPath(
 
   return getLocalizedRoute(nextLang, "home");
 }
+
+/**
+ * The "Bukky para negocios" page is written in Spanish only, so it sits
+ * outside the symmetric locale map and is not translated into `/en`.
+ */
+export const salesRoute = "/es/sales";
+

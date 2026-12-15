@@ -1,9 +1,31 @@
+import type { Locale } from "@/lib/i18n";
+
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME?.trim();
 const siteCreator = process.env.NEXT_PUBLIC_SITE_CREATOR?.trim();
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const ogImage = process.env.NEXT_PUBLIC_OG_IMAGE?.trim();
 const twitterHandle = process.env.NEXT_PUBLIC_TWITTER_HANDLE?.trim();
 const canonicalSiteUrl = "https://bukky.wegox.io";
+
+/**
+ * Values that look like a real handle but are only placeholders. Shipping them
+ * leaks a template value into `twitter:creator` and breaks social previews.
+ */
+const placeholderTwitterHandles = new Set([
+  "tuusuario",
+  "tuousuario",
+  "usuario",
+  "username",
+  "yourusername",
+  "your_username",
+  "your-user",
+  "changeme",
+  "change-me",
+  "change_me",
+  "todo",
+  "todotusuario",
+  "xxx",
+  "example",
+]);
 
 function getCanonicalSiteUrl(value: string | undefined): string {
   if (!value || value.length === 0) {
@@ -23,6 +45,24 @@ function getCanonicalSiteUrl(value: string | undefined): string {
   }
 }
 
+function normalizeTwitterHandle(value: string | undefined): string | undefined {
+  if (!value) {
+    return undefined;
+  }
+
+  const normalized = value.trim().replace(/^@+/, "");
+
+  if (!normalized) {
+    return undefined;
+  }
+
+  if (placeholderTwitterHandles.has(normalized.toLowerCase())) {
+    return undefined;
+  }
+
+  return `@${normalized}`;
+}
+
 export const siteConfig = {
   name: siteName && siteName.length > 0 ? siteName : "Bukky",
   creator:
@@ -32,10 +72,17 @@ export const siteConfig = {
         ? siteName
         : "Wegox",
   url: getCanonicalSiteUrl(siteUrl),
-  ogImage: ogImage && ogImage.length > 0 ? ogImage : "/opengraph-image",
-  twitterHandle:
-    twitterHandle && twitterHandle.length > 0 ? twitterHandle : undefined,
+  twitterHandle: normalizeTwitterHandle(twitterHandle),
 } as const;
+
+/**
+ * The Open Graph image is a generated route served from the localized segment
+ * (`/[lang]/opengraph-image`). It must never be referenced with a file
+ * extension: the route answers on the extensionless path only.
+ */
+export function getOgImagePath(lang: Locale): string {
+  return `/${lang}/opengraph-image`;
+}
 
 export function getSiteUrl(): string {
   return siteConfig.url.endsWith("/")

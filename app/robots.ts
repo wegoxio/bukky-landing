@@ -10,21 +10,25 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/api/"],
       },
       {
         userAgent: "OAI-SearchBot",
         allow: "/",
+        disallow: ["/api/"],
       },
       {
         userAgent: "ChatGPT-User",
         allow: "/",
+        disallow: ["/api/"],
       },
       {
         userAgent: "GPTBot",
         allow: "/",
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
+    host: new URL(siteUrl).host,
   };
 }

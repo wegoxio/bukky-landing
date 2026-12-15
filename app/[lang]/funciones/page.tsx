@@ -5,9 +5,15 @@ import { SiteFooter } from "@/components/footer/site-footer";
 import { IndustryUseCasesSection } from "@/components/industries/industry-use-cases-section";
 import { SiteNavbar } from "@/components/navigation/site-navbar";
 import { FeaturesPageContent } from "@/components/pages/marketing-pages";
+import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getLocalizedRoute, getLocalizedRouteAlternates } from "@/lib/routes";
-import { getSiteUrl, siteConfig } from "@/lib/site-config";
+import {
+  getBreadcrumbJsonLd,
+  getOrganizationJsonLd,
+  getWebSiteJsonLd,
+} from "@/lib/structured-data";
+import { getSiteUrl } from "@/lib/site-config";
 
 import { getDictionary } from "../dictionaries";
 
@@ -52,28 +58,45 @@ export default async function FeaturesPage({ params }: PageProps) {
   const labels = dictionary.pages.features;
   const pageUrl = `${getSiteUrl()}${getLocalizedRoute("es", "features")}`;
 
+  const breadcrumbs = getBreadcrumbs({
+    lang: "es",
+    homeLabel: dictionary.navigation.home,
+    currentLabel: dictionary.navbar.features,
+    route: "features",
+  });
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: labels.seo.title,
-    description: labels.seo.description,
-    url: pageUrl,
-    isPartOf: {
-      "@type": "WebSite",
-      name: siteConfig.name,
-      url: getSiteUrl(),
-    },
-    about: labels.pillars.map((pillar) => pillar.title),
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        name: labels.seo.title,
+        description: labels.seo.description,
+        url: pageUrl,
+        inLanguage: "es",
+        isPartOf: { "@id": `${getSiteUrl()}/#website` },
+        about: { "@id": `${getSiteUrl()}/#organization` },
+      },
+      getOrganizationJsonLd(),
+      getWebSiteJsonLd("es"),
+      getBreadcrumbJsonLd(breadcrumbs),
+    ],
   };
 
   return (
     <>
       <SiteNavbar lang="es" labels={dictionary.navbar} />
       <main className="flex-1">
-        <FeaturesPageContent lang="es" labels={labels} jsonLd={jsonLd} />
+        <FeaturesPageContent
+          lang="es"
+          labels={labels}
+          jsonLd={jsonLd}
+          breadcrumbs={breadcrumbs}
+        />
         <IndustryUseCasesSection labels={dictionary.industries} />
       </main>
-      <SiteFooter labels={dictionary.footer} />
+      <SiteFooter lang={"es"} labels={dictionary.footer} />
     </>
   );
 }

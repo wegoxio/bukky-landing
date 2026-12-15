@@ -4,13 +4,14 @@ import { locales } from "@/lib/i18n";
 import {
   getLocalizedRoute,
   getLocalizedRouteAlternates,
+  salesRoute,
   type MarketingRoute,
 } from "@/lib/routes";
 import { getSiteUrl } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const lastModified = new Date("2026-07-26");
+  const lastModified = new Date();
   const routes: Array<{
     route: MarketingRoute;
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -24,20 +25,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "terms", changeFrequency: "yearly", priority: 0.42 },
   ];
 
-  return routes.flatMap(({ route, changeFrequency, priority }) => {
-    const alternates = getLocalizedRouteAlternates(route);
+  const localizedEntries = routes.flatMap(
+    ({ route, changeFrequency, priority }) => {
+      const alternates = getLocalizedRouteAlternates(route);
 
-    return locales.map((locale) => ({
-      url: `${siteUrl}${getLocalizedRoute(locale, route)}`,
-      lastModified,
-      changeFrequency,
-      priority: locale === "es" ? priority : Math.max(priority - 0.08, 0.3),
-      alternates: {
-        languages: {
-          es: `${siteUrl}${alternates.es}`,
-          en: `${siteUrl}${alternates.en}`,
+      return locales.map((locale) => ({
+        url: `${siteUrl}${getLocalizedRoute(locale, route)}`,
+        lastModified,
+        changeFrequency,
+        priority:
+          locale === "es" ? priority : Math.max(priority - 0.08, 0.3),
+        alternates: {
+          languages: {
+            es: `${siteUrl}${alternates.es}`,
+            en: `${siteUrl}${alternates.en}`,
+          },
         },
+      }));
+    },
+  );
+
+  const salesEntry = {
+    url: `${siteUrl}${salesRoute}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.8,
+    alternates: {
+      languages: {
+        es: `${siteUrl}${salesRoute}`,
       },
-    }));
-  });
+    },
+  } satisfies MetadataRoute.Sitemap[number];
+
+  return [...localizedEntries, salesEntry];
 }

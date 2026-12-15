@@ -13,6 +13,10 @@ import { TestimonialsSection } from "@/components/testimonials/testimonials-sect
 import { OperationsWorkflowSection } from "@/components/workflow/operations-workflow-section";
 import { isValidLocale } from "@/lib/i18n";
 import { getLocalizedRoute } from "@/lib/routes";
+import {
+  getOrganizationJsonLd,
+  getWebSiteJsonLd,
+} from "@/lib/structured-data";
 import { getSiteUrl, siteConfig } from "@/lib/site-config";
 
 import { getDictionary } from "./dictionaries";
@@ -34,26 +38,8 @@ export default async function HomePage({ params }: HomePageProps) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: siteConfig.name,
-        url: siteUrl,
-        logo: `${siteUrl}/bukky_logo_completo.svg`,
-        sameAs: [
-          "https://www.instagram.com/bukky.wegox?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        name: siteConfig.name,
-        url: siteUrl,
-        inLanguage: lang,
-        publisher: {
-          "@id": `${siteUrl}/#organization`,
-        },
-      },
+      getOrganizationJsonLd(),
+      getWebSiteJsonLd(lang),
       {
         "@type": "SoftwareApplication",
         name: siteConfig.name,
@@ -61,6 +47,7 @@ export default async function HomePage({ params }: HomePageProps) {
         operatingSystem: "Web",
         description: dictionary.seo.description,
         url: pageUrl,
+        image: `${siteUrl}/icon-512.png`,
         featureList: dictionary.features.items.map((item) => item.title),
         offers: {
           "@type": "Offer",
@@ -88,7 +75,7 @@ export default async function HomePage({ params }: HomePageProps) {
         <TestimonialsSection labels={dictionary.testimonials} />
         <FinalCtaSection lang={lang} labels={dictionary.finalCta} />
       </main>
-      <SiteFooter labels={dictionary.footer} />
+      <SiteFooter lang={lang} labels={dictionary.footer} />
     </>
   );
 }
