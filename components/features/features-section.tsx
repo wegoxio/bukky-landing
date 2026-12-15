@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
+import type { RevealStyle } from "@/lib/reveal";
+
 type FeatureItem = {
   title: string;
   description: string;
@@ -185,22 +187,23 @@ export function FeaturesSection({ labels }: FeaturesSectionProps) {
     >
       <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-6">
         <div
-          className="mx-auto max-w-[940px] text-center transition-[opacity,transform,filter] duration-800 ease-out"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible
-              ? "translate3d(0,0,0) scale(1)"
-              : "translate3d(0,30px,0) scale(0.985)",
-            filter: isVisible ? "blur(0px)" : "blur(8px)",
-          }}
+          className="reveal mx-auto max-w-[940px] text-center transition-[opacity,translate,scale,filter] duration-800 ease-out"
+          data-revealed={isVisible ? "true" : undefined}
+          style={
+            {
+              "--reveal-translate": "0 30px",
+              "--reveal-scale": "0.985",
+              "--reveal-blur": "8px",
+            } as RevealStyle
+          }
         >
-          <p className="text-sm tracking-[0.08em] text-white/42 uppercase">
+          <p className="text-sm tracking-[0.08em] text-white/48 uppercase">
             {labels.eyebrow}
           </p>
           <h2 className="mt-5 text-[34px] font-semibold leading-[1.06] tracking-[-0.02em] text-white sm:text-[48px] lg:text-[66px]">
             {labels.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-[860px] text-[15px] leading-relaxed text-white/44 sm:mt-5 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-[860px] text-[15px] leading-relaxed text-white/48 sm:mt-5 sm:text-lg">
             {labels.description}
           </p>
         </div>
@@ -209,17 +212,18 @@ export function FeaturesSection({ labels }: FeaturesSectionProps) {
           {labels.items.slice(0, 6).map((item, index) => (
             <article
               key={`${item.title}-${index}`}
-              className="feature-card group rounded-[18px] border border-white/10 bg-[linear-gradient(140deg,rgba(255,255,255,0.035)_0%,rgba(255,255,255,0.018)_45%,rgba(255,255,255,0.01)_100%)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-[opacity,transform,border-color,box-shadow] duration-700 ease-out hover:border-white/20 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_52px_rgba(0,0,0,0.32)] sm:rounded-[20px] sm:p-6 lg:p-7"
+              className="feature-card reveal group rounded-[18px] border border-white/10 bg-[linear-gradient(140deg,rgba(255,255,255,0.035)_0%,rgba(255,255,255,0.018)_45%,rgba(255,255,255,0.01)_100%)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-[opacity,translate,scale,border-color,box-shadow] duration-700 ease-out hover:border-white/20 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_52px_rgba(0,0,0,0.32)] sm:rounded-[20px] sm:p-6 lg:p-7"
               onMouseMove={handleCardPointerMove}
               onMouseLeave={handleCardPointerLeave}
-              style={{
-                opacity: isVisible ? 1 : 0,
-                transform: isVisible
-                  ? undefined
-                  : `translate3d(0,${36 + (index % 3) * 4}px,0) scale(0.985)`,
-                filter: isVisible ? undefined : "blur(6px)",
-                transitionDelay: `${120 + index * 95}ms`,
-              }}
+              data-revealed={isVisible ? "true" : undefined}
+              style={
+                {
+                  "--reveal-translate": `0 ${36 + (index % 3) * 4}px`,
+                  "--reveal-scale": "0.985",
+                  "--reveal-blur": "6px",
+                  transitionDelay: `${120 + index * 95}ms`,
+                } as RevealStyle
+              }
             >
               <span
                 className={`feature-icon inline-flex h-10 w-10 items-center justify-center rounded-xl shadow-[0_12px_26px_rgba(0,0,0,0.25)] sm:h-11 sm:w-11 ${

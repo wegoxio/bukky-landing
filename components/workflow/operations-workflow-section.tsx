@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import type { RevealStyle } from "@/lib/reveal";
+
 type WorkflowTrigger = {
   label: string;
   title: string;
@@ -194,34 +196,35 @@ export function OperationsWorkflowSection({
     >
       <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-6">
         <header
-          className="mx-auto max-w-[980px] text-center transition-[opacity,transform,filter] duration-800 ease-out"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible
-              ? "translate3d(0,0,0)"
-              : "translate3d(0,28px,0)",
-            filter: isVisible ? "blur(0px)" : "blur(8px)",
-          }}
+          className="reveal mx-auto max-w-[980px] text-center transition-[opacity,translate,scale,filter] duration-800 ease-out"
+          data-revealed={isVisible ? "true" : undefined}
+          style={
+            {
+              "--reveal-translate": "0 28px",
+              "--reveal-blur": "8px",
+            } as RevealStyle
+          }
         >
           <h2 className="text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[38px]">
             {labels.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-[900px] text-[13px] leading-relaxed text-white/45 sm:text-sm lg:text-base">
+          <p className="mx-auto mt-4 max-w-[900px] text-[13px] leading-relaxed text-white/48 sm:text-sm lg:text-base">
             {labels.description}
           </p>
         </header>
 
         <article
-          className={`workflow-shell mt-10 overflow-hidden rounded-[20px] border border-[#9759EF]/28 bg-[linear-gradient(160deg,rgba(30,30,35,0.95)_0%,rgba(22,22,30,0.95)_42%,rgba(16,16,24,0.95)_100%)] shadow-[0_26px_84px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.04)] transition-[opacity,transform,filter] duration-[900ms] ease-out sm:mt-12 sm:rounded-[22px] lg:mt-14 ${
+          className={`workflow-shell reveal mt-10 overflow-hidden rounded-[20px] border border-[#9759EF]/28 bg-[linear-gradient(160deg,rgba(30,30,35,0.95)_0%,rgba(22,22,30,0.95)_42%,rgba(16,16,24,0.95)_100%)] shadow-[0_26px_84px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.04)] transition-[opacity,translate,scale,filter] duration-[900ms] ease-out sm:mt-12 sm:rounded-[22px] lg:mt-14 ${
             isVisible ? "workflow-shell-visible" : ""
           }`}
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible
-              ? "translate3d(0,0,0) scale(1)"
-              : "translate3d(0,40px,0) scale(0.985)",
-            filter: isVisible ? "blur(0px)" : "blur(10px)",
-          }}
+          data-revealed={isVisible ? "true" : undefined}
+          style={
+            {
+              "--reveal-translate": "0 40px",
+              "--reveal-scale": "0.985",
+              "--reveal-blur": "10px",
+            } as RevealStyle
+          }
         >
           <div className="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
             <div className="flex items-center gap-2">
@@ -229,7 +232,7 @@ export function OperationsWorkflowSection({
               <span className="h-2.5 w-2.5 rounded-full bg-[#ffe633] sm:h-3 sm:w-3" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#45d282] sm:h-3 sm:w-3" />
             </div>
-            <p className="text-xs font-medium leading-none tracking-[0.01em] text-white/42 sm:text-sm">
+            <p className="text-xs font-medium leading-none tracking-[0.01em] text-white/52 sm:text-sm">
               {labels.windowTitle}
             </p>
           </div>
@@ -244,18 +247,18 @@ export function OperationsWorkflowSection({
                   className="relative space-y-4 sm:space-y-5"
                 >
                   <section
-                    className="relative rounded-[14px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0.026)_58%,rgba(255,255,255,0.014)_100%)] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[opacity,transform,filter] duration-700 ease-out sm:rounded-[16px] sm:px-5 sm:py-4"
-                    style={{
-                      opacity: isVisible ? 1 : 0,
-                      transform: isVisible
-                        ? "translate3d(0,0,0)"
-                        : "translate3d(-34px,0,0)",
-                      filter: isVisible ? "blur(0px)" : "blur(8px)",
-                      transitionDelay: `${260 + index * 160}ms`,
-                    }}
+                    className="reveal relative rounded-[14px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0.026)_58%,rgba(255,255,255,0.014)_100%)] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[opacity,translate,scale,filter] duration-700 ease-out sm:rounded-[16px] sm:px-5 sm:py-4"
+                    data-revealed={isVisible ? "true" : undefined}
+                    style={
+                      {
+                        "--reveal-translate": "-34px 0",
+                        "--reveal-blur": "8px",
+                        transitionDelay: `${260 + index * 160}ms`,
+                      } as RevealStyle
+                    }
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <p className="text-xs leading-none text-white/44 sm:text-sm">
+                      <p className="text-xs leading-none text-white/52 sm:text-sm">
                         {row.label}
                       </p>
                       {row.badge ? (
@@ -263,7 +266,7 @@ export function OperationsWorkflowSection({
                           {row.badge}
                         </span>
                       ) : (
-                        <p className="text-xs leading-none text-white/34 sm:text-sm">
+                        <p className="text-xs leading-none text-white/52 sm:text-sm">
                           {row.meta}
                         </p>
                       )}
@@ -279,7 +282,7 @@ export function OperationsWorkflowSection({
                         <p className="text-[17px] font-medium leading-[1.15] tracking-[-0.02em] text-white sm:text-[19px] lg:text-[22px]">
                           {row.title}
                         </p>
-                        <p className="mt-1.5 text-[11px] leading-relaxed text-white/36 sm:mt-2 sm:text-sm">
+                        <p className="mt-1.5 text-[11px] leading-relaxed text-white/52 sm:mt-2 sm:text-sm">
                           {row.subtitle}
                         </p>
                       </div>
@@ -311,22 +314,22 @@ export function OperationsWorkflowSection({
 
             <div className="relative z-10 space-y-4 sm:space-y-5">
               <section
-                className="rounded-[16px] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[opacity,transform,filter] duration-700 ease-out"
-                style={{
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible
-                    ? "translate3d(0,0,0)"
-                    : "translate3d(34px,0,0)",
-                  filter: isVisible ? "blur(0px)" : "blur(8px)",
-                  transitionDelay: "520ms",
-                }}
+                className="reveal rounded-[16px] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[opacity,translate,scale,filter] duration-700 ease-out"
+                data-revealed={isVisible ? "true" : undefined}
+                style={
+                  {
+                    "--reveal-translate": "34px 0",
+                    "--reveal-blur": "8px",
+                    transitionDelay: "520ms",
+                  } as RevealStyle
+                }
               >
                 <p className="text-base leading-none text-white/58 sm:text-lg lg:text-xl">
                   {labels.stats.title}
                 </p>
 
                 <div className="mt-5">
-                  <div className="mb-1 flex items-center justify-between text-xs text-white/34 sm:text-sm">
+                  <div className="mb-1 flex items-center justify-between text-xs text-white/52 sm:text-sm">
                     <span>{labels.stats.totalRunsLabel}</span>
                     <span>{labels.stats.totalRunsValue}</span>
                   </div>
@@ -345,7 +348,7 @@ export function OperationsWorkflowSection({
                 </div>
 
                 <div className="mt-5">
-                  <div className="mb-1 flex items-center justify-between text-xs text-white/34 sm:text-sm">
+                  <div className="mb-1 flex items-center justify-between text-xs text-white/52 sm:text-sm">
                     <span>{labels.stats.successRateLabel}</span>
                     <span>{labels.stats.successRateValue}</span>
                   </div>
@@ -365,15 +368,15 @@ export function OperationsWorkflowSection({
               </section>
 
               <section
-                className="rounded-[16px] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[opacity,transform,filter] duration-700 ease-out"
-                style={{
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible
-                    ? "translate3d(0,0,0)"
-                    : "translate3d(34px,0,0)",
-                  filter: isVisible ? "blur(0px)" : "blur(8px)",
-                  transitionDelay: "650ms",
-                }}
+                className="reveal rounded-[16px] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[opacity,translate,scale,filter] duration-700 ease-out"
+                data-revealed={isVisible ? "true" : undefined}
+                style={
+                  {
+                    "--reveal-translate": "34px 0",
+                    "--reveal-blur": "8px",
+                    transitionDelay: "650ms",
+                  } as RevealStyle
+                }
               >
                 <p className="text-base leading-none text-white/58 sm:text-lg lg:text-xl">
                   {labels.recent.title}
@@ -385,7 +388,7 @@ export function OperationsWorkflowSection({
                       key={`${item.time}-${index}`}
                       className="flex items-start justify-between gap-3 text-xs sm:text-sm"
                     >
-                      <span className="flex-1 leading-relaxed text-white/38">
+                      <span className="flex-1 leading-relaxed text-white/52">
                         {item.time}
                       </span>
                       <span

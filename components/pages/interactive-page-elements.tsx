@@ -203,7 +203,7 @@ export function UpcomingRoadmap({ labels }: { labels: UpcomingLabels }) {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(42%_58%_at_28%_36%,rgba(72,229,160,0.1)_0%,rgba(72,229,160,0)_74%),radial-gradient(42%_60%_at_72%_50%,rgba(151,89,239,0.12)_0%,rgba(151,89,239,0)_78%)]" />
 
       <div className="mx-auto w-full max-w-[1120px] px-5 text-center sm:px-6">
-        <p className="text-sm tracking-[0.1em] text-white/42 uppercase">
+        <p className="text-sm tracking-[0.1em] text-white/52 uppercase">
           {labels.eyebrow}
         </p>
         <div className="mx-auto mt-5 max-w-[1020px] text-[48px] font-semibold leading-none tracking-normal text-white/8 sm:text-[82px] lg:text-[112px]">
@@ -225,7 +225,7 @@ export function UpcomingRoadmap({ labels }: { labels: UpcomingLabels }) {
                     name={upcomingIcons[index] ?? upcomingIcons[0]}
                   />
                 </span>
-                <span className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1 text-[11px] font-medium tracking-[0.08em] text-white/42 uppercase">
+                <span className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1 text-[11px] font-medium tracking-[0.08em] text-white/52 uppercase">
                   {labels.eyebrow}
                 </span>
               </div>
@@ -251,7 +251,7 @@ export function PricingFaq({ labels }: { labels: FaqLabels }) {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(42%_58%_at_82%_24%,rgba(255,230,51,0.07)_0%,rgba(255,230,51,0)_75%)]" />
       <div className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 sm:px-6 lg:grid-cols-[0.42fr_1fr]">
         <div>
-          <p className="text-sm tracking-[0.1em] text-white/38 uppercase">
+          <p className="text-sm tracking-[0.1em] text-white/52 uppercase">
             FAQ
           </p>
           <h2 className="mt-4 text-[34px] font-semibold leading-tight text-white sm:text-[46px]">

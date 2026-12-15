@@ -100,9 +100,9 @@ html {
 }
 
 .sales-actions a:first-child {
-  background: #9759ef;
+  background: #8a4be2;
   border-color: transparent;
-  box-shadow: 0 12px 24px rgba(151, 89, 239, .38);
+  box-shadow: 0 12px 24px rgba(138, 75, 226, .38);
 }
 
 .sales-actions span {
@@ -115,7 +115,7 @@ html {
 }
 
 .sales-section label {
-  color: #9759ef;
+  color: #7b41cb;
   font-size: 11px;
   font-weight: 750;
   letter-spacing: .16em;
@@ -163,7 +163,7 @@ html {
   width: 34px;
   height: 34px;
   border-radius: 99px;
-  background: #9759ef;
+  background: #8a4be2;
   color: white;
   font-style: normal;
   font-weight: 750;
@@ -181,12 +181,12 @@ html {
 
 .sales-card p {
   margin: 6px 0 0;
-  color: #707687;
+  color: #5b6070;
   font-size: 14px;
 }
 
 .sales-card small {
-  color: #844ed2;
+  color: #7b41cb;
   font-weight: 700;
 }
 
@@ -220,7 +220,7 @@ html {
 }
 
 .sales-carousel p {
-  color: #707687;
+  color: #5b6070;
   font-size: 14px;
 }
 
@@ -265,7 +265,7 @@ html {
 
 .sales-dot-active {
   width: 22px !important;
-  background: #9759ef !important;
+  background: #8a4be2 !important;
 }
 
 .sales-final {
@@ -273,7 +273,7 @@ html {
 }
 
 .sales-final>p {
-  color: #707687;
+  color: #5b6070;
 }
 
 .sales-contacts {
@@ -849,6 +849,29 @@ body:has(.sales-page) {
   animation: hero-enter-right 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
 }
 
+/* ---------------------------------------------------------------------------
+   Revelado por scroll, sin depender de JavaScript
+   ---------------------------------------------------------------------------
+   El estado oculto (opacity: 0) solo se aplica cuando el navegador ejecuta
+   JavaScript: el layout marca <html data-js="true"> con un script en linea
+   antes de parsear el cuerpo. Si el JS no corre (bloqueado por una
+   extension, error de red o sin soporte) el atributo no existe, estas reglas
+   no aplican y el contenido se muestra tal cual.
+--------------------------------------------------------------------------- */
+html[data-js="true"]:not([data-js-fallback="true"]) .reveal {
+  opacity: 0;
+  translate: var(--reveal-translate, 0 30px);
+  scale: var(--reveal-scale, none);
+  filter: blur(var(--reveal-blur, 8px));
+}
+
+html[data-js="true"]:not([data-js-fallback="true"]) .reveal[data-revealed="true"] {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  filter: none;
+}
+
 .hero-dashboard-shell {
   isolation: isolate;
   overflow: hidden;
@@ -1237,6 +1260,13 @@ body:has(.sales-page) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+  .reveal {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+  }
 
   .hero-enter,
   .hero-enter-right,
