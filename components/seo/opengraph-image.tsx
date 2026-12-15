@@ -3,16 +3,24 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
-export const alt =
-  "Bukky - software para gestionar citas, clientes y operaciones";
-export const size = {
+export const ogImageSize = {
   width: 1200,
   height: 630,
 };
-export const contentType = "image/jpg";
-export const runtime = "nodejs";
 
-export default async function Image() {
+export const ogImageContentType = "image/png";
+
+type OgImageInput = {
+  title: string;
+  description: string;
+  badge: string;
+};
+
+export async function renderOgImage({
+  title,
+  description,
+  badge,
+}: OgImageInput): Promise<ImageResponse> {
   const logo = await readFile(
     join(process.cwd(), "public", "bukky_logo_completo.svg"),
     "utf8",
@@ -82,7 +90,7 @@ export default async function Image() {
                 textTransform: "uppercase",
               }}
             >
-              SaaS para negocios con citas
+              {badge}
             </div>
             <h1
               style={{
@@ -95,7 +103,7 @@ export default async function Image() {
                 letterSpacing: "-0.035em",
               }}
             >
-              Agenda, clientes y operaciones en un solo lugar.
+              {title}
             </h1>
             <p
               style={{
@@ -106,15 +114,14 @@ export default async function Image() {
                 lineHeight: 1.36,
               }}
             >
-              Reservas online, recordatorios y control diario para psicologia,
-              barberias, clinicas y negocios de servicios.
+              {description}
             </p>
           </div>
         </div>
       </div>
     ),
     {
-      ...size,
+      ...ogImageSize,
     },
   );
 }

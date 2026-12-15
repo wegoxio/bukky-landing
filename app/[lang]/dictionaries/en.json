@@ -2,6 +2,9 @@
   "seo": {
     "title": "Book appointments and run your business in one place",
     "description": "SaaS software to schedule online appointments, manage clients, staff, services, reminders, and daily operations for psychology practices, barbershops, clinics, and service businesses.",
+    "ogTitle": "Book appointments and run your business in one place",
+    "ogDescription": "Online bookings, reminders and daily control for psychology practices, barbershops, clinics and service businesses.",
+    "ogBadge": "Booking software for service businesses",
     "keywords": [
       "appointment scheduling software",
       "online booking system",
@@ -211,6 +214,7 @@
     }
   },
   "testimonials": {
+    "starsLabel": "stars",
     "eyebrow": "TESTIMONIALS",
     "title": "Loved by modern teams",
     "items": [
@@ -587,7 +591,7 @@
     },
     "privacy": {
       "seo": {
-        "title": "Bukky privacy policy",
+        "title": "Privacy policy",
         "description": "Learn how Bukky collects, uses, and protects data submitted through contact forms, demo requests, and business communications.",
         "keywords": [
           "Bukky privacy policy",
@@ -666,7 +670,7 @@
     },
     "terms": {
       "seo": {
-        "title": "Bukky terms of use",
+        "title": "Terms of use",
         "description": "Review the general terms for using the Bukky website, demo requests, intellectual property, availability, and contact.",
         "keywords": [
           "Bukky terms of use",
@@ -759,15 +763,15 @@
         "links": [
           {
             "label": "Features",
-            "href": "/en/features"
+            "route": "features"
           },
           {
             "label": "Pricing",
-            "href": "/en/pricing"
+            "route": "pricing"
           },
           {
             "label": "Request demo",
-            "href": "/en/contact"
+            "route": "contact"
           }
         ]
       },
@@ -781,7 +785,7 @@
           },
           {
             "label": "Email",
-            "href": "/en/contact",
+            "route": "contact",
             "icon": "email"
           },
           {
@@ -795,17 +799,18 @@
     "legalLinks": [
       {
         "label": "Privacy",
-        "href": "/en/privacy"
+        "route": "privacy"
       },
       {
         "label": "Terms",
-        "href": "/en/terms"
+        "route": "terms"
       }
     ],
     "copyright": "\u00A9 2026 Bukky. All rights reserved.",
     "tagline": "Designed for modern service businesses."
   },
   "navigation": {
+    "home": "Home",
     "spanish": "Spanish",
     "english": "English"
   }

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import type { RevealStyle } from "@/lib/reveal";
+
 type TestimonialItem = {
   quote: string;
   name: string;
@@ -15,6 +17,7 @@ type TestimonialItem = {
 type TestimonialsLabels = {
   eyebrow: string;
   title: string;
+  starsLabel: string;
   items: TestimonialItem[];
 };
 
@@ -90,16 +93,16 @@ export function TestimonialsSection({ labels }: TestimonialsSectionProps) {
 
       <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-6">
         <header
-          className="text-center transition-[opacity,transform,filter] duration-700 ease-out"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible
-              ? "translate3d(0,0,0)"
-              : "translate3d(0,24px,0)",
-            filter: isVisible ? "blur(0px)" : "blur(6px)",
-          }}
+          className="reveal text-center transition-[opacity,translate,scale,filter] duration-700 ease-out"
+          data-revealed={isVisible ? "true" : undefined}
+          style={
+            {
+              "--reveal-translate": "0 24px",
+              "--reveal-blur": "6px",
+            } as RevealStyle
+          }
         >
-          <p className="text-sm tracking-[0.08em] text-white/42 uppercase">
+          <p className="text-sm tracking-[0.08em] text-white/52 uppercase">
             {labels.eyebrow}
           </p>
           <h2 className="mt-4 text-[32px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[44px] lg:text-[58px]">
@@ -111,17 +114,21 @@ export function TestimonialsSection({ labels }: TestimonialsSectionProps) {
           {labels.items.slice(0, 3).map((item, index) => (
             <article
               key={`${item.name}-${index}`}
-              className="testimonial-card group rounded-[18px] border border-white/10 bg-[linear-gradient(140deg,rgba(255,255,255,0.035)_0%,rgba(255,255,255,0.016)_56%,rgba(255,255,255,0.008)_100%)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] hover:border-white/18 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_34px_rgba(0,0,0,0.28)] sm:p-6"
-              style={{
-                opacity: isVisible ? 1 : 0,
-                transform: isVisible
-                  ? undefined
-                  : "translate3d(0,28px,0)",
-                filter: isVisible ? undefined : "blur(5px)",
-                transitionDelay: `${120 + index * 100}ms`,
-              }}
+              className="testimonial-card reveal group rounded-[18px] border border-white/10 bg-[linear-gradient(140deg,rgba(255,255,255,0.035)_0%,rgba(255,255,255,0.016)_56%,rgba(255,255,255,0.008)_100%)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] hover:border-white/18 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_34px_rgba(0,0,0,0.28)] sm:p-6"
+              data-revealed={isVisible ? "true" : undefined}
+              style={
+                {
+                  "--reveal-translate": "0 28px",
+                  "--reveal-blur": "5px",
+                  transitionDelay: `${120 + index * 100}ms`,
+                } as RevealStyle
+              }
             >
-              <div className="flex items-center gap-1.5" aria-label={`${item.rating} stars`}>
+              <div
+                role="img"
+                className="flex items-center gap-1.5"
+                aria-label={`${item.rating} ${labels.starsLabel}`}
+              >
                 {Array.from({ length: Math.max(1, Math.min(5, item.rating)) }).map(
                   (_, starIndex) => (
                     <StarIcon key={starIndex} />
@@ -152,7 +159,7 @@ export function TestimonialsSection({ labels }: TestimonialsSectionProps) {
                 )}
                 <div>
                   <p className="text-[17px] leading-tight text-white/92 sm:text-[20px]">{item.name}</p>
-                  <p className="mt-1 text-xs leading-tight text-white/34 sm:text-sm">{item.role}</p>
+                  <p className="mt-1 text-xs leading-tight text-white/52 sm:text-sm">{item.role}</p>
                 </div>
               </div>
             </article>

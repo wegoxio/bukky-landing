@@ -10,7 +10,9 @@ import {
   PricingFaq,
   UpcomingRoadmap,
 } from "@/components/pages/interactive-page-elements";
+import { Breadcrumbs } from "@/components/navigation/breadcrumbs";
 import { StructuredData, type JsonLd } from "@/components/seo/structured-data";
+import type { BreadcrumbItem } from "@/lib/breadcrumbs";
 import type { Locale } from "@/lib/i18n";
 import { getLocalizedRoute } from "@/lib/routes";
 
@@ -257,10 +259,12 @@ export function FeaturesPageContent({
   lang,
   labels,
   jsonLd,
+  breadcrumbs,
 }: {
   lang: Locale;
   labels: FeaturesPageLabels;
   jsonLd: JsonLd;
+  breadcrumbs: BreadcrumbItem[];
 }) {
   return (
     <>
@@ -271,7 +275,8 @@ export function FeaturesPageContent({
 
         <div className="mx-auto grid w-full max-w-[1120px] items-center gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(330px,0.72fr)]">
           <div>
-            <p className="hero-enter hero-enter-delay-1 text-sm tracking-[0.08em] text-white/42 uppercase">
+            <Breadcrumbs items={breadcrumbs} lang={lang} className="mb-7" />
+            <p className="hero-enter hero-enter-delay-1 text-sm tracking-[0.08em] text-white/52 uppercase">
               {labels.eyebrow}
             </p>
             <h1 className="hero-enter hero-enter-delay-2 mt-5 max-w-[760px] text-[38px] font-semibold leading-[1.06] tracking-tight text-white sm:text-[52px] lg:text-[68px]">
@@ -289,7 +294,7 @@ export function FeaturesPageContent({
 
           <aside className="premium-surface hero-enter hero-enter-right rounded-[22px] border border-white/10 bg-[linear-gradient(150deg,rgba(255,255,255,0.05)_0%,rgba(255,255,255,0.022)_55%,rgba(255,255,255,0.012)_100%)] p-5 shadow-[0_24px_54px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.05)] sm:p-6">
             <div className="flex items-center justify-between gap-4 border-b border-white/8 pb-4">
-              <span className="text-sm text-white/48">Bukky OS</span>
+              <span className="text-sm text-white/52">Bukky OS</span>
               <span className="rounded-full border border-[#FFE633]/28 bg-[#FFE633]/10 px-3 py-1 text-xs font-medium text-[#FFE633]">
                 Live
               </span>
@@ -301,7 +306,7 @@ export function FeaturesPageContent({
                   className="rounded-[14px] border border-white/8 bg-black/14 p-4"
                 >
                   <p className="text-[28px] font-semibold leading-none text-white">{metric.value}</p>
-                  <p className="mt-2 text-sm text-white/46">{metric.label}</p>
+                  <p className="mt-2 text-sm text-white/52">{metric.label}</p>
                 </div>
               ))}
             </div>
@@ -343,7 +348,7 @@ export function FeaturesPageContent({
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(46%_70%_at_50%_30%,rgba(51,200,255,0.08)_0%,rgba(51,200,255,0)_76%)]" />
         <div className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 sm:px-6 lg:grid-cols-[0.92fr_1fr] lg:items-center">
           <div>
-            <p className="text-sm tracking-[0.08em] text-white/42 uppercase">{labels.workflow.eyebrow}</p>
+            <p className="text-sm tracking-[0.08em] text-white/52 uppercase">{labels.workflow.eyebrow}</p>
             <h2 className="mt-4 max-w-[620px] text-[32px] font-semibold leading-[1.08] tracking-tight text-white sm:text-[44px]">
               {labels.workflow.title}
             </h2>
@@ -358,7 +363,7 @@ export function FeaturesPageContent({
                 key={step}
                 className="premium-surface flex items-center gap-4 rounded-[16px] border border-white/10 bg-white/[0.025] p-4"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#9759EF] text-sm font-semibold text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#8A4BE2] text-sm font-semibold text-white">
                   {index + 1}
                 </span>
                 <span className="text-[15px] leading-relaxed text-white/68">{step}</span>
@@ -375,10 +380,12 @@ export function PricingPageContent({
   lang,
   labels,
   jsonLd,
+  breadcrumbs,
 }: {
   lang: Locale;
   labels: PricingPageLabels;
   jsonLd: JsonLd;
+  breadcrumbs: BreadcrumbItem[];
 }) {
   return (
     <>
@@ -389,7 +396,8 @@ export function PricingPageContent({
 
         <div className="mx-auto grid w-full max-w-[1120px] items-center gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.78fr)]">
           <div>
-            <p className="hero-enter hero-enter-delay-1 text-sm tracking-[0.08em] text-white/42 uppercase">
+            <Breadcrumbs items={breadcrumbs} lang={lang} className="mb-7" />
+            <p className="hero-enter hero-enter-delay-1 text-sm tracking-[0.08em] text-white/52 uppercase">
               {labels.eyebrow}
             </p>
             <h1 className="hero-enter hero-enter-delay-2 mt-5 max-w-[760px] text-[38px] font-semibold leading-[1.06] tracking-tight text-white sm:text-[52px] lg:text-[68px]">
@@ -414,7 +422,7 @@ export function PricingPageContent({
                 <span className="text-[58px] font-semibold leading-none tracking-tight text-white sm:text-[68px]">
                   {labels.plan.price}
                 </span>
-                <span className="pb-2 text-base text-white/46">{labels.plan.period}</span>
+                <span className="pb-2 text-base text-white/52">{labels.plan.period}</span>
               </div>
 
               <ul className="mt-6 grid gap-3">
@@ -431,7 +439,7 @@ export function PricingPageContent({
               <div className="mt-7">
                 <PrimaryLink href={getLocalizedRoute(lang, "contact")}>{labels.plan.cta}</PrimaryLink>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-white/38">{labels.plan.note}</p>
+              <p className="mt-4 text-xs leading-relaxed text-white/52">{labels.plan.note}</p>
             </div>
           </article>
         </div>
@@ -471,10 +479,12 @@ export function ContactPageContent({
   lang,
   labels,
   jsonLd,
+  breadcrumbs,
 }: {
   lang: Locale;
   labels: ContactPageLabels;
   jsonLd: JsonLd;
+  breadcrumbs: BreadcrumbItem[];
 }) {
   return (
     <>
@@ -485,7 +495,8 @@ export function ContactPageContent({
 
         <div className="mx-auto grid w-full max-w-[1120px] gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.78fr)] lg:items-center">
           <div>
-            <p className="hero-enter hero-enter-delay-1 text-sm tracking-[0.08em] text-white/42 uppercase">
+            <Breadcrumbs items={breadcrumbs} lang={lang} className="mb-7" />
+            <p className="hero-enter hero-enter-delay-1 text-sm tracking-[0.08em] text-white/52 uppercase">
               {labels.eyebrow}
             </p>
             <h1 className="hero-enter hero-enter-delay-2 mt-5 max-w-[760px] text-[38px] font-semibold leading-[1.06] tracking-tight text-white sm:text-[52px] lg:text-[68px]">
@@ -515,7 +526,7 @@ export function ContactPageContent({
                     </span>
                     <span>
                       <span className="block text-base font-medium text-white">{channel.label}</span>
-                        <span className="mt-1 block text-sm leading-relaxed text-white/48">{channel.description}</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-white/52">{channel.description}</span>
                       </span>
                   </MouseGlowLink>
                 );

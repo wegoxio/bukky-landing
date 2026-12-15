@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import type { Locale } from "@/lib/i18n";
 import { locales } from "@/lib/i18n";
-import { getSiteAssetUrl, getSiteUrl, siteConfig } from "@/lib/site-config";
+import { getOgImagePath, getSiteAssetUrl, getSiteUrl, siteConfig } from "@/lib/site-config";
 
 type PageMetadataInput = {
   lang: Locale;
@@ -10,7 +10,7 @@ type PageMetadataInput = {
   title: string;
   description: string;
   keywords: string[];
-  languageAlternates: Record<Locale, string>;
+  languageAlternates: Record<string, string>;
 };
 
 const openGraphLocaleMap: Record<Locale, string> = {
@@ -27,7 +27,10 @@ export function buildPageMetadata({
   languageAlternates,
 }: PageMetadataInput): Metadata {
   const metadataTitle = `${siteConfig.name} | ${title}`;
-  const ogImageUrl = getSiteAssetUrl(siteConfig.ogImage);
+  const ogImageUrl = getSiteAssetUrl(getOgImagePath(lang));
+  const alternateLocales = locales
+    .filter((locale) => locale !== lang && languageAlternates[locale])
+    .map((locale) => openGraphLocaleMap[locale]);
 
   return {
     metadataBase: new URL(getSiteUrl()),
@@ -40,7 +43,7 @@ export function buildPageMetadata({
       canonical: path,
       languages: {
         ...languageAlternates,
-        "x-default": languageAlternates.es,
+        "x-default": languageAlternates.es ?? languageAlternates.en ?? path,
       },
     },
     robots: {
@@ -54,9 +57,9 @@ export function buildPageMetadata({
       title: metadataTitle,
       description,
       locale: openGraphLocaleMap[lang],
-      alternateLocale: locales
-        .filter((locale) => locale !== lang)
-        .map((locale) => openGraphLocaleMap[locale]),
+      ...(alternateLocales.length > 0
+        ? { alternateLocale: alternateLocales }
+        : {}),
       images: [
         {
           url: ogImageUrl,

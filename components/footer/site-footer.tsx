@@ -4,9 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import type { Locale } from "@/lib/i18n";
+import type { RevealStyle } from "@/lib/reveal";
+import {
+  getLocalizedRoute,
+  isMarketingRoute,
+} from "@/lib/routes";
+
 type FooterLink = {
   label: string;
-  href: string;
+  href?: string;
+  route?: string;
   icon?: string;
 };
 
@@ -24,6 +32,7 @@ type FooterLabels = {
 };
 
 type SiteFooterProps = {
+  lang: Locale;
   labels: FooterLabels;
 };
 
@@ -103,9 +112,17 @@ function FooterIcon({ name }: { name: string }) {
   );
 }
 
-export function SiteFooter({ labels }: SiteFooterProps) {
+export function SiteFooter({ lang, labels }: SiteFooterProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+
+  const resolveHref = (link: FooterLink) => {
+    if (link.route && isMarketingRoute(link.route)) {
+      return getLocalizedRoute(lang, link.route);
+    }
+
+    return link.href;
+  };
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -146,16 +163,16 @@ export function SiteFooter({ labels }: SiteFooterProps) {
 
       <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-6">
         <div
-          className="grid gap-8 sm:gap-10 md:grid-cols-[minmax(0,1.45fr)_minmax(150px,0.5fr)_minmax(190px,0.62fr)] md:items-start lg:gap-12"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible
-              ? "translate3d(0,0,0)"
-              : "translate3d(0,28px,0)",
-            filter: isVisible ? "blur(0px)" : "blur(6px)",
-            transition:
-              "opacity 760ms cubic-bezier(0.22,1,0.36,1), transform 760ms cubic-bezier(0.22,1,0.36,1), filter 760ms cubic-bezier(0.22,1,0.36,1)",
-          }}
+          className="reveal grid gap-8 sm:gap-10 md:grid-cols-[minmax(0,1.45fr)_minmax(150px,0.5fr)_minmax(190px,0.62fr)] md:items-start lg:gap-12"
+          data-revealed={isVisible ? "true" : undefined}
+          style={
+            {
+              "--reveal-translate": "0 28px",
+              "--reveal-blur": "6px",
+              transition:
+                "opacity 760ms cubic-bezier(0.22,1,0.36,1), translate 760ms cubic-bezier(0.22,1,0.36,1), scale 760ms cubic-bezier(0.22,1,0.36,1), filter 760ms cubic-bezier(0.22,1,0.36,1)",
+            } as RevealStyle
+          }
         >
           <div>
             <Image
@@ -177,33 +194,41 @@ export function SiteFooter({ labels }: SiteFooterProps) {
             return (
               <div
                 key={column.title}
-                style={{
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible
-                    ? "translate3d(0,0,0)"
-                    : "translate3d(0,18px,0)",
-                  transition:
-                    "opacity 700ms cubic-bezier(0.22,1,0.36,1), transform 700ms cubic-bezier(0.22,1,0.36,1)",
-                  transitionDelay: `${220 + index * 100}ms`,
-                }}
+                className="reveal"
+                data-revealed={isVisible ? "true" : undefined}
+                style={
+                  {
+                    "--reveal-translate": "0 18px",
+                    "--reveal-blur": "0px",
+                    transition:
+                      "opacity 700ms cubic-bezier(0.22,1,0.36,1), translate 700ms cubic-bezier(0.22,1,0.36,1), scale 700ms cubic-bezier(0.22,1,0.36,1)",
+                    transitionDelay: `${220 + index * 100}ms`,
+                  } as RevealStyle
+                }
               >
                 <h3 className="text-sm font-medium text-white/88 sm:text-[15px]">{column.title}</h3>
 
                 <ul className={isIconOnlyColumn ? "mt-4 flex items-center gap-2.5" : "mt-4 space-y-3"}>
                   {column.links.map((link) => {
-                    const external = isExternalLink(link.href);
+                    const href = resolveHref(link);
+
+                    if (!href) {
+                      return null;
+                    }
+
+                    const external = isExternalLink(href);
 
                     return (
                       <li key={link.label}>
                         <Link
-                          href={link.href}
+                          href={href}
                           target={external ? "_blank" : undefined}
                           rel={external ? "noreferrer" : undefined}
                           aria-label={isIconOnlyColumn ? link.label : undefined}
                           className={
                             isIconOnlyColumn
                               ? "group inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-white/[0.025] text-white/62 transition-[transform,border-color,color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#9759EF]/60 hover:bg-[rgba(151,89,239,0.12)] hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.32)]"
-                              : "group inline-flex items-center gap-2.5 text-sm leading-relaxed text-white/46 transition-colors duration-200 hover:text-white/82"
+                              : "group inline-flex items-center gap-2.5 text-sm leading-relaxed text-white/52 transition-colors duration-200 hover:text-white/82"
                           }
                         >
                           {link.icon ? (
@@ -223,27 +248,36 @@ export function SiteFooter({ labels }: SiteFooterProps) {
         <div className="mt-9 h-px bg-white/8 sm:mt-10" />
 
         <div
-          className="mt-5 flex flex-col gap-3 text-xs text-white/36 sm:flex-row sm:items-center sm:justify-between sm:text-sm"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible
-              ? "translate3d(0,0,0)"
-              : "translate3d(0,12px,0)",
-            transition:
-              "opacity 680ms cubic-bezier(0.22,1,0.36,1) 280ms, transform 680ms cubic-bezier(0.22,1,0.36,1) 280ms",
-          }}
+          className="reveal mt-5 flex flex-col gap-3 text-xs text-white/52 sm:flex-row sm:items-center sm:justify-between sm:text-sm"
+          data-revealed={isVisible ? "true" : undefined}
+          style={
+            {
+              "--reveal-translate": "0 12px",
+              "--reveal-blur": "0px",
+              transition:
+                "opacity 680ms cubic-bezier(0.22,1,0.36,1) 280ms, translate 680ms cubic-bezier(0.22,1,0.36,1) 280ms, scale 680ms cubic-bezier(0.22,1,0.36,1) 280ms",
+            } as RevealStyle
+          }
         >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p>{labels.copyright}</p>
-            {labels.legalLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="transition-colors duration-200 hover:text-white/78"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {labels.legalLinks.map((link) => {
+              const href = resolveHref(link);
+
+              if (!href) {
+                return null;
+              }
+
+              return (
+                <Link
+                  key={link.label}
+                  href={href}
+                  className="transition-colors duration-200 hover:text-white/78"
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
           <p>{labels.tagline}</p>
         </div>

@@ -145,7 +145,7 @@ export function HeroDashboardCard({ labels }: HeroDashboardCardProps) {
               <span className="h-2.5 w-2.5 rounded-full bg-[#FFE633] sm:h-3 sm:w-3" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#37CC7A] sm:h-3 sm:w-3" />
             </div>
-            <span className="text-xs text-white/42 sm:text-sm">{labels.title}</span>
+            <span className="text-xs text-white/52 sm:text-sm">{labels.title}</span>
           </div>
 
           <div className="rounded-2xl border border-white/7 bg-[rgba(0,0,0,0.24)] p-4 sm:p-5">
@@ -170,14 +170,14 @@ export function HeroDashboardCard({ labels }: HeroDashboardCardProps) {
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
             <div className="rounded-2xl border border-white/7 bg-[rgba(0,0,0,0.24)] p-3.5 sm:p-4">
-              <p className="text-xs text-white/42 sm:text-sm">{labels.executions}</p>
+              <p className="text-xs text-white/52 sm:text-sm">{labels.executions}</p>
               <p className="mt-1 text-[28px] font-medium text-white sm:text-[36px]">
                 {executionsValue.toFixed(1)}K
               </p>
               <p className="mt-1 text-lg font-medium text-[#FFE633] sm:text-xl">+12.3%</p>
             </div>
             <div className="rounded-2xl border border-white/7 bg-[rgba(0,0,0,0.24)] p-3.5 sm:p-4">
-              <p className="text-xs text-white/42 sm:text-sm">{labels.successRate}</p>
+              <p className="text-xs text-white/52 sm:text-sm">{labels.successRate}</p>
               <p className="mt-1 text-[28px] font-medium text-white sm:text-[36px]">
                 {successRateValue.toFixed(1)}%
               </p>

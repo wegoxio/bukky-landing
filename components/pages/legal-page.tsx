@@ -1,6 +1,8 @@
 import Link from "next/link";
 
+import { Breadcrumbs } from "@/components/navigation/breadcrumbs";
 import { StructuredData, type JsonLd } from "@/components/seo/structured-data";
+import type { BreadcrumbItem } from "@/lib/breadcrumbs";
 import type { Locale } from "@/lib/i18n";
 import { getLocalizedRoute } from "@/lib/routes";
 
@@ -29,6 +31,7 @@ type LegalPageContentProps = {
   lang: Locale;
   labels: LegalPageLabels;
   jsonLd: JsonLd;
+  breadcrumbs: BreadcrumbItem[];
 };
 
 function ArrowRightIcon() {
@@ -54,6 +57,7 @@ export function LegalPageContent({
   lang,
   labels,
   jsonLd,
+  breadcrumbs,
 }: LegalPageContentProps) {
   return (
     <>
@@ -63,7 +67,8 @@ export function LegalPageContent({
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(44%_58%_at_20%_22%,rgba(151,89,239,0.22)_0%,rgba(151,89,239,0)_72%),radial-gradient(38%_52%_at_82%_28%,rgba(255,230,51,0.1)_0%,rgba(255,230,51,0)_76%),linear-gradient(180deg,#1E1E1E_0%,#17171A_100%)]" />
 
         <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-6">
-          <p className="hero-enter hero-enter-delay-1 text-sm tracking-[0.1em] text-white/42 uppercase">
+          <Breadcrumbs items={breadcrumbs} lang={lang} className="mb-7" />
+          <p className="hero-enter hero-enter-delay-1 text-sm tracking-[0.1em] text-white/52 uppercase">
             {labels.eyebrow}
           </p>
           <h1 className="hero-enter hero-enter-delay-2 mt-5 max-w-[860px] text-[38px] font-semibold leading-[1.06] tracking-tight text-white sm:text-[52px] lg:text-[68px]">
@@ -73,7 +78,7 @@ export function LegalPageContent({
             <p className="max-w-[760px] text-[15px] leading-relaxed text-white/58 sm:text-lg">
               {labels.description}
             </p>
-            <p className="inline-flex w-fit rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-white/46">
+            <p className="inline-flex w-fit rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-white/52">
               {labels.updated}
             </p>
           </div>

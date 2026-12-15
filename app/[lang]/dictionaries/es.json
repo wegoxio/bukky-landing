@@ -2,6 +2,9 @@
   "seo": {
     "title": "Agenda citas y gestiona tu negocio en un solo lugar",
     "description": "Software SaaS para agendar citas online, gestionar clientes, personal, servicios, recordatorios y operaciones diarias en psicología, barberías, clínicas y negocios de servicios.",
+    "ogTitle": "Agenda citas y gestiona tu negocio en un solo lugar",
+    "ogDescription": "Reservas online, recordatorios y control diario para psicología, barberías, clínicas y negocios de servicios.",
+    "ogBadge": "SaaS para negocios con citas",
     "keywords": [
       "software de citas",
       "agenda de citas online",
@@ -211,6 +214,7 @@
     }
   },
   "testimonials": {
+    "starsLabel": "estrellas",
     "eyebrow": "TESTIMONIALES",
     "title": "Confiado por equipos modernos",
     "items": [
@@ -587,7 +591,7 @@
     },
     "privacy": {
       "seo": {
-        "title": "Política de privacidad de Bukky",
+        "title": "Política de privacidad",
         "description": "Consulta cómo Bukky recoge, utiliza y protege los datos enviados en formularios de contacto, solicitudes de demo y comunicaciones comerciales.",
         "keywords": [
           "política de privacidad Bukky",
@@ -666,7 +670,7 @@
     },
     "terms": {
       "seo": {
-        "title": "Términos de uso de Bukky",
+        "title": "Términos de uso",
         "description": "Consulta las condiciones generales de uso de la web de Bukky, solicitudes de demo, propiedad intelectual, disponibilidad y contacto.",
         "keywords": [
           "términos de uso Bukky",
@@ -759,15 +763,19 @@
         "links": [
           {
             "label": "Funcionalidades",
-            "href": "/es/funciones"
+            "route": "features"
           },
           {
             "label": "Precios",
-            "href": "/es/precios"
+            "route": "pricing"
           },
           {
             "label": "Solicitar demo",
-            "href": "/es/contacto"
+            "route": "contact"
+          },
+          {
+            "label": "Bukky para negocios",
+            "href": "/es/sales"
           }
         ]
       },
@@ -781,7 +789,7 @@
           },
           {
             "label": "Email",
-            "href": "/es/contacto",
+            "route": "contact",
             "icon": "email"
           },
           {
@@ -795,17 +803,18 @@
     "legalLinks": [
       {
         "label": "Privacidad",
-        "href": "/es/privacidad"
+        "route": "privacy"
       },
       {
         "label": "Términos",
-        "href": "/es/terminos"
+        "route": "terms"
       }
     ],
     "copyright": "\u00A9 2026 Bukky. Todos los derechos reservados.",
     "tagline": "Diseñado para negocios modernos."
   },
   "navigation": {
+    "home": "Inicio",
     "spanish": "Espa\u00f1ol",
     "english": "Ingl\u00e9s"
   }

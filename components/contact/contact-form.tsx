@@ -243,14 +243,14 @@ function ContactSelect({
           hasError,
         )} flex items-center justify-between gap-3 text-left`}
       >
-        <span className={selectedOption ? "text-white" : "text-white/36"}>
+        <span className={selectedOption ? "text-white" : "text-white/52"}>
           {selectedOption?.label ?? placeholder}
         </span>
         <span
           className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-[border-color,background-color,color] ${
             isOpen
               ? "border-[#9759EF]/54 bg-[#9759EF]/18 text-white"
-              : "border-white/10 bg-black/16 text-white/48"
+              : "border-white/10 bg-black/16 text-white/52"
           }`}
         >
           <ChevronIcon isOpen={isOpen} />
@@ -386,7 +386,7 @@ export function ContactForm({ labels, locale }: ContactFormProps) {
       >
         <div className="flex flex-col gap-4 border-b border-white/8 pb-6 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-sm tracking-[0.1em] text-white/42 uppercase">
+            <p className="text-sm tracking-[0.1em] text-white/52 uppercase">
               {labels.eyebrow}
             </p>
             <h2 className="mt-3 text-[30px] font-semibold leading-[1.08] tracking-tight text-white sm:text-[40px]">
@@ -547,7 +547,7 @@ export function ContactForm({ labels, locale }: ContactFormProps) {
         ) : null}
 
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-[440px] text-xs leading-relaxed text-white/34">
+          <p className="max-w-[440px] text-xs leading-relaxed text-white/52">
             {labels.privacyNote}
           </p>
           <button

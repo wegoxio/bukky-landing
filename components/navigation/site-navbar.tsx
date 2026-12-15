@@ -135,7 +135,8 @@ export function SiteNavbar({ lang, labels }: SiteNavbarProps) {
               width={170}
               height={40}
               className="h-auto w-[136px] sm:w-[152px] lg:w-[170px]"
-              priority
+              preload
+              fetchPriority="high"
             />
           </Link>
 
@@ -156,14 +157,14 @@ export function SiteNavbar({ lang, labels }: SiteNavbarProps) {
             <div className="relative grid w-[72px] grid-cols-2 items-center rounded-full border border-white/15 bg-white/[0.04] p-1">
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute bottom-1 left-1 top-1 w-8 rounded-full bg-[#9759EF] transition-transform duration-300 ease-out ${
+                className={`pointer-events-none absolute bottom-1 left-1 top-1 w-8 rounded-full bg-[#8A4BE2] transition-transform duration-300 ease-out ${
                   activeLang === "en" ? "translate-x-8" : "translate-x-0"
                 }`}
               />
               <button
                 type="button"
                 onClick={() => switchLanguage("es")}
-                aria-label={labels.switchToSpanish}
+                aria-label={`${labels.langEs} — ${labels.switchToSpanish}`}
                 className={`relative z-10 rounded-full py-1 text-[11px] font-semibold transition-colors ${
                   activeLang === "es"
                     ? "text-white"
@@ -175,7 +176,7 @@ export function SiteNavbar({ lang, labels }: SiteNavbarProps) {
               <button
                 type="button"
                 onClick={() => switchLanguage("en")}
-                aria-label={labels.switchToEnglish}
+                aria-label={`${labels.langEn} — ${labels.switchToEnglish}`}
                 className={`relative z-10 rounded-full py-1 text-[11px] font-semibold transition-colors ${
                   activeLang === "en"
                     ? "text-white"

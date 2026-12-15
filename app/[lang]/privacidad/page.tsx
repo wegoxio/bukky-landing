@@ -4,9 +4,15 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/footer/site-footer";
 import { SiteNavbar } from "@/components/navigation/site-navbar";
 import { LegalPageContent } from "@/components/pages/legal-page";
+import { getBreadcrumbs } from "@/lib/breadcrumbs";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getLocalizedRoute, getLocalizedRouteAlternates } from "@/lib/routes";
-import { getSiteUrl, siteConfig } from "@/lib/site-config";
+import {
+  getBreadcrumbJsonLd,
+  getOrganizationJsonLd,
+  getWebSiteJsonLd,
+} from "@/lib/structured-data";
+import { getSiteUrl } from "@/lib/site-config";
 
 import { getDictionary } from "../dictionaries";
 
@@ -51,27 +57,44 @@ export default async function PrivacyPage({ params }: PageProps) {
   const labels = dictionary.pages.privacy;
   const pageUrl = `${getSiteUrl()}${getLocalizedRoute("es", "privacy")}`;
 
+  const breadcrumbs = getBreadcrumbs({
+    lang: "es",
+    homeLabel: dictionary.navigation.home,
+    currentLabel: dictionary.pages.privacy.title,
+    route: "privacy",
+  });
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: labels.seo.title,
-    description: labels.seo.description,
-    url: pageUrl,
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: getSiteUrl(),
-      logo: `${getSiteUrl()}/bukky_logo_completo.svg`,
-    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        name: labels.seo.title,
+        description: labels.seo.description,
+        url: pageUrl,
+        inLanguage: "es",
+        isPartOf: { "@id": `${getSiteUrl()}/#website` },
+        about: { "@id": `${getSiteUrl()}/#organization` },
+      },
+      getOrganizationJsonLd(),
+      getWebSiteJsonLd("es"),
+      getBreadcrumbJsonLd(breadcrumbs),
+    ],
   };
 
   return (
     <>
       <SiteNavbar lang="es" labels={dictionary.navbar} />
       <main className="flex-1">
-        <LegalPageContent lang="es" labels={labels} jsonLd={jsonLd} />
+        <LegalPageContent
+          lang="es"
+          labels={labels}
+          jsonLd={jsonLd}
+          breadcrumbs={breadcrumbs}
+        />
       </main>
-      <SiteFooter labels={dictionary.footer} />
+      <SiteFooter lang={"es"} labels={dictionary.footer} />
     </>
   );
 }

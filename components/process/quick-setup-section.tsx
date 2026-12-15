@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import type { RevealStyle } from "@/lib/reveal";
+
 type QuickStep = {
   title: string;
   description: string;
@@ -59,16 +61,16 @@ export function QuickSetupSection({ labels }: QuickSetupSectionProps) {
     >
       <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-6">
         <header
-          className="mx-auto max-w-[980px] text-center transition-[opacity,transform,filter] duration-800 ease-out"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible
-              ? "translate3d(0,0,0)"
-              : "translate3d(0,28px,0)",
-            filter: isVisible ? "blur(0px)" : "blur(8px)",
-          }}
+          className="reveal mx-auto max-w-[980px] text-center transition-[opacity,translate,scale,filter] duration-800 ease-out"
+          data-revealed={isVisible ? "true" : undefined}
+          style={
+            {
+              "--reveal-translate": "0 28px",
+              "--reveal-blur": "8px",
+            } as RevealStyle
+          }
         >
-          <p className="text-sm tracking-[0.08em] text-white/42 uppercase">
+          <p className="text-sm tracking-[0.08em] text-white/48 uppercase">
             {labels.eyebrow}
           </p>
           <h2 className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[42px] lg:text-[54px]">
@@ -99,15 +101,16 @@ export function QuickSetupSection({ labels }: QuickSetupSectionProps) {
             {labels.steps.slice(0, 3).map((step, index) => (
               <article
                 key={`${step.title}-${index}`}
-                className="group transition-[opacity,transform,filter] duration-700 ease-out"
-                style={{
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible
-                    ? "translate3d(0,0,0) scale(1)"
-                    : "translate3d(0,42px,0) scale(0.97)",
-                  filter: isVisible ? "blur(0px)" : "blur(6px)",
-                  transitionDelay: `${120 + index * 210}ms`,
-                }}
+                className="group reveal transition-[opacity,translate,scale,filter] duration-700 ease-out"
+                data-revealed={isVisible ? "true" : undefined}
+                style={
+                  {
+                    "--reveal-translate": "0 42px",
+                    "--reveal-scale": "0.97",
+                    "--reveal-blur": "6px",
+                    transitionDelay: `${120 + index * 210}ms`,
+                  } as RevealStyle
+                }
               >
                 <div className="mb-6 flex justify-center lg:mb-9">
                   <span
@@ -123,13 +126,13 @@ export function QuickSetupSection({ labels }: QuickSetupSectionProps) {
                 <h3 className="text-[22px] font-medium leading-[1.14] tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-white sm:text-[28px] lg:text-[34px]">
                   {step.title}
                 </h3>
-                <p className="mt-3.5 max-w-[560px] text-base leading-relaxed text-white/52 transition-colors duration-300 group-hover:text-white/66 sm:mt-4 sm:text-lg lg:text-xl">
+                <p className="mt-3.5 max-w-[560px] text-base leading-relaxed text-white/48 transition-colors duration-300 group-hover:text-white/66 sm:mt-4 sm:text-lg lg:text-xl">
                   {step.description}
                 </p>
 
                 <button
                   type="button"
-                  className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-[#9759EF] transition-colors duration-300 hover:text-[#b98bff] sm:mt-8 sm:text-base lg:text-lg"
+                  className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-[#A97BFF] transition-colors duration-300 hover:text-[#b98bff] sm:mt-8 sm:text-base lg:text-lg"
                 >
                   <span>{labels.learnMore}</span>
                   <svg

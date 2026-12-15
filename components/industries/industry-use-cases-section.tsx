@@ -74,7 +74,7 @@ export function IndustryUseCasesSection({
       <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[0.78fr_1fr] lg:items-end">
           <div>
-            <p className="text-sm tracking-[0.1em] text-white/42 uppercase">
+            <p className="text-sm tracking-[0.1em] text-white/52 uppercase">
               {labels.eyebrow}
             </p>
             <h2 className="mt-4 max-w-[660px] text-[32px] font-semibold leading-[1.08] tracking-tight text-white sm:text-[46px] lg:text-[56px]">
