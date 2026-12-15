@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { isValidLocale } from "@/lib/i18n";
 
 export type MarketingRoute =
   | "home"
@@ -46,6 +47,76 @@ export function getLocalizedRoute(
 
 export function isMarketingRoute(value: string): value is MarketingRoute {
   return Object.prototype.hasOwnProperty.call(localizedSegments, value);
+}
+
+/**
+ * Indice slug -> { ruta, locale } de los segmentos que existen en algun
+ * idioma. Sirve para resolver rutas escritas sin locale (`/pricing`) o con
+ * el slug de otro locale (`/es/pricing`) a su ruta canonica.
+ */
+const localizedSlugIndex: Record<
+  string,
+  { route: MarketingRoute; locale: Locale }
+> = {};
+
+for (const route of Object.keys(localizedSegments) as MarketingRoute[]) {
+  for (const lang of Object.keys(localizedSegments[route]) as Locale[]) {
+    const segment = localizedSegments[route][lang];
+
+    if (segment) {
+      localizedSlugIndex[segment] = { route, locale: lang };
+    }
+  }
+}
+
+/**
+ * Resuelve una ruta mal escrita a su ruta canonica:
+ *
+ *   /pricing     -> /en/pricing   (el slug ingles implica el locale ingles)
+ *   /precios     -> /es/precios
+ *   /es/pricing  -> /es/precios   (slug ingles dentro del locale español)
+ *   /en/precios  -> /en/pricing
+ *
+ * Devuelve null cuando el path ya es canonico, cuando no corresponde a
+ * ninguna ruta de marketing (debe responder 404) o cuando es la home.
+ */
+export function resolveLocalizedPath(pathname: string): string | null {
+  const segments = pathname.split("/").filter(Boolean);
+
+  if (segments.length === 0) {
+    return null;
+  }
+
+  const [first, ...rest] = segments;
+  const tail = rest.join("/");
+
+  if (!isValidLocale(first)) {
+    // Ruta sin locale: el slug decide el idioma y se conserva el slug.
+    const hit = localizedSlugIndex[first];
+
+    if (!hit) {
+      return null;
+    }
+
+    return `/${hit.locale}/${first}${tail ? `/${tail}` : ""}`;
+  }
+
+  if (!tail) {
+    // Home del locale: ya es canonica.
+    return null;
+  }
+
+  // Ruta con locale: si el slug pertenece a otro idioma, se corrige.
+  const [slug, ...slugRest] = tail.split("/");
+  const hit = localizedSlugIndex[slug];
+
+  if (!hit || hit.locale === first) {
+    return null;
+  }
+
+  const canonicalSlug = localizedSegments[hit.route][first];
+
+  return `/${first}/${canonicalSlug}${slugRest.length ? `/${slugRest.join("/")}` : ""}`;
 }
 
 export function getHomeSectionRoute(lang: Locale, sectionId: string): string {

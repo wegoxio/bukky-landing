@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { defaultLocale, locales } from "@/lib/i18n";
+import { resolveLocalizedPath } from "@/lib/routes";
 
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
@@ -9,6 +10,17 @@ export function proxy(request: NextRequest) {
   const hasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );
+
+  // Resuelve la ruta a su forma canonica: /pricing -> /en/pricing,
+  // /precios -> /es/precios, /es/pricing -> /es/precios.
+  const canonicalPath = resolveLocalizedPath(pathname);
+
+  if (canonicalPath && canonicalPath !== pathname) {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.pathname = canonicalPath;
+
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
 
   if (hasLocale) {
     return NextResponse.next();
