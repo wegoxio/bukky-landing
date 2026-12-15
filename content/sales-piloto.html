@@ -38,8 +38,8 @@
     box-sizing: border-box;
   }
   :root {
-    --violet: #9759ef;
-    --violet-dark: #844ed2;
+    --violet: #8a4be2;
+    --violet-dark: #7b41cb;
     --graphite: #1e1e1e;
     --graphite-soft: #3d3d3d;
     --ground: #dbdbdf;
@@ -48,7 +48,7 @@
     --panel-border: rgba(111, 115, 128, 0.18);
     --ink: #2f3543;
     --ink-strong: #252c3a;
-    --ink-muted: #707687;
+    --ink-muted: #5b6070;
     --ok: #1f7a4d;
     --ok-soft: #edf8f2;
   }
@@ -79,6 +79,35 @@
     background: linear-gradient(160deg, var(--graphite), var(--graphite-soft));
     color: #fff;
     padding: 56px 48px 48px;
+  }
+  .crumbs {
+    display: flex;
+    margin-bottom: 20px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.52);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .crumbs li + li::before {
+    content: "/";
+    margin-right: 8px;
+    color: rgba(255, 255, 255, 0.3);
+  }
+  .crumbs a {
+    color: rgba(255, 255, 255, 0.56);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: #fff;
+  }
+  .crumbs [aria-current="page"] {
+    color: rgba(255, 255, 255, 0.82);
   }
   .hero .brand {
     display: inline-flex;
@@ -125,7 +154,7 @@
   .btn.primary {
     background: var(--violet);
     color: #fff;
-    box-shadow: 0 12px 24px rgba(151, 89, 239, 0.38);
+    box-shadow: 0 12px 24px rgba(138, 75, 226, 0.38);
   }
   .btn.ghost {
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -153,7 +182,7 @@
     font-weight: 750;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--violet);
+    color: var(--violet-dark);
   }
   h2 {
     font-size: 1.6rem;
@@ -222,6 +251,7 @@
   .step h3 {
     margin: 12px 0 4px;
     font-size: 1.02rem;
+    font-weight: 700;
     color: var(--ink-strong);
   }
   .step p {
@@ -275,6 +305,7 @@
     margin: 0;
     line-height: 1.3;
     font-size: 1rem;
+    font-weight: 700;
     color: var(--ink-strong);
   }
   .benefit p {
@@ -311,6 +342,7 @@
   .case h3 {
     margin: 10px 0 4px;
     font-size: 1.05rem;
+    font-weight: 700;
     color: var(--ink-strong);
   }
   .case p {
@@ -573,6 +605,12 @@
 <body>
   <div class="page">
     <header class="hero">
+      <nav class="crumbs" aria-label="Migas de pan">
+        <ol>
+          <li><a href="/es">Inicio</a></li>
+          <li aria-current="page">Bukky para negocios</li>
+        </ol>
+      </nav>
       <img class="brand" src="/bukky_logo_completo.svg" alt="Bukky" width="190" height="38" />
       <h1>Tus citas en orden. <em>Tu negocio, creciendo.</em></h1>
       <p class="sub">
