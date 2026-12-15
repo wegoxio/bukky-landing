@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
       // loaded through an iframe. It is now rendered by /es/sales.
       { source: "/sales", destination: "/es/sales", permanent: true },
       { source: "/sales/index.html", destination: "/es/sales", permanent: true },
+      { source: "/piloto", destination: "/es/sales", permanent: true },
       { source: "/es/piloto", destination: "/es/sales", permanent: true },
       { source: "/es/piloto/", destination: "/es/sales", permanent: true },
     ];
